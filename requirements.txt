@@ -1,0 +1,8 @@
+# Python deps installed into the system interpreter that ROS uses.
+#
+# Do NOT list: numpy (pinned <2 in the Dockerfile), opencv-python (use the apt
+# python3-opencv already installed -- the pip wheel ships its own conflicting
+# libopencv and breaks cv_bridge), or torch/torchvision/torchaudio (installed
+# from the CUDA 13.2 index in the Dockerfile).
+#
+# Add project deps below, pinned.
