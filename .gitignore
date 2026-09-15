@@ -1,3 +1,10 @@
+
+# px4 / ros node files
+PX4-Autopilot/
+QGroundControl*
+squashfs*
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

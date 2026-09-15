@@ -8,14 +8,20 @@ ENV DEBIAN_FRONTEND=noninteractive \
     NVIDIA_VISIBLE_DEVICES=all \
     NVIDIA_DRIVER_CAPABILITIES=all
 
-# Single apt layer: system deps, Gazebo Harmonic bridge, ros2_control, python tooling.
-# mesa-utils is here on purpose -- `glxinfo -B` is how you diagnose WSLg GL problems.
+# system deps, Gazebo Harmonic bridge, ros2_control, python tooling.
 RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential \
       ffmpeg \
       libgl1 \
       libglib2.0-0 \
       libglx-mesa0 \
+      libfuse2t64 \
+      libxcb-xinerama0 \
+      libxkbcommon-x11-0 \
+      libxcb-cursor0 \
+      gstreamer1.0-plugins-bad \
+      gstreamer1.0-libav \
+      gstreamer1.0-gl \ 
       mesa-utils \
       sudo \
       python3-pip \
@@ -43,8 +49,6 @@ COPY requirements.txt /tmp/requirements.txt
 RUN pip3 install --no-cache-dir --break-system-packages -r /tmp/requirements.txt \
     && rm /tmp/requirements.txt
 
-# /etc/bash.bashrc, not /root/.bashrc: reaches every user and every interactive shell.
-RUN echo 'source /opt/ros/jazzy/setup.bash' >> /etc/bash.bashrc \
-    && echo '[ -f /workspace/install/setup.bash ] && source /workspace/install/setup.bash' >> /etc/bash.bashrc
+RUN echo 'source /opt/ros/jazzy/setup.bash' >> /etc/bash.bashrc
 
 WORKDIR /workspace
