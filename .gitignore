@@ -3,6 +3,8 @@
 PX4-Autopilot/
 QGroundControl*
 squashfs*
+uav-lawn/
+log/
 
 
 # Byte-compiled / optimized / DLL files

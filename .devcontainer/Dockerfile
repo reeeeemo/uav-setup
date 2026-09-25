@@ -45,9 +45,12 @@ RUN pip3 install --no-cache-dir --break-system-packages "numpy<2" \
        --index-url https://download.pytorch.org/whl/cu132 \
        torch torchvision
 
+# install all other python requirements
 COPY requirements.txt /tmp/requirements.txt
-RUN pip3 install --no-cache-dir --break-system-packages -r /tmp/requirements.txt \
+RUN pip3 install --no-cache-dir --break-system-packages \
+    -r /tmp/requirements.txt "numpy<2" \
     && rm /tmp/requirements.txt
+
 
 RUN echo 'source /opt/ros/jazzy/setup.bash' >> /etc/bash.bashrc
 
