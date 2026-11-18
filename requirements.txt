@@ -1,1 +1,2 @@
 stable_baselines3==2.9.0
+pymavlink==2.4.50
