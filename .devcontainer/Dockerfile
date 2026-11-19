@@ -38,19 +38,20 @@ RUN if ! id -u ubuntu >/dev/null 2>&1; then useradd -m -u 1000 -s /bin/bash ubun
     && echo 'ubuntu ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/ubuntu \
     && chmod 0440 /etc/sudoers.d/ubuntu
 
+RUN echo "numpy<2" > /etc/pip-constraints.txt
+ENV PIP_CONSTRAINT=/etc/pip-constraints.txt
+
 # Jazzy's cv_bridge and image pipeline are built against the numpy 1.x ABI.
 # Pin before torch so pip resolves against it instead of pulling numpy 2.x.
-RUN pip3 install --no-cache-dir --break-system-packages "numpy<2" \
-    && pip3 install --no-cache-dir --break-system-packages \
+RUN pip3 install --no-cache-dir --break-system-packages \
        --index-url https://download.pytorch.org/whl/cu132 \
        torch torchvision
 
 # install all other python requirements
 COPY requirements.txt /tmp/requirements.txt
 RUN pip3 install --no-cache-dir --break-system-packages \
-    -r /tmp/requirements.txt "numpy<2" \
+    -r /tmp/requirements.txt \
     && rm /tmp/requirements.txt
-
 
 RUN echo 'source /opt/ros/jazzy/setup.bash' >> /etc/bash.bashrc
 
