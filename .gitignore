@@ -5,7 +5,7 @@ QGroundControl*
 squashfs*
 uav-lawn/
 log/
-
+*.sdf
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
